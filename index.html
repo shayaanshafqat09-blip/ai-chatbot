@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MineralAI | Explore. Investigate. Defend.</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: #202020;
+  background: #fffdf9;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5%;
+  border-bottom: 1px solid #eadfc9;
+  background: white;
+}
+.logo { font-size: 30px; font-weight: bold; }
+.logo span, .gold { color: #b78325; }
+nav { display: flex; gap: 28px; font-family: Arial; }
+nav a { color: #333; text-decoration: none; }
+.powered {
+  border: 1px solid #bd8b32;
+  color: #a8751d;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-family: Arial;
+}
+.hero {
+  text-align: center;
+  padding: 65px 20px 30px;
+  background: linear-gradient(#fffdf9, #f8f1e5);
+}
+.eyebrow {
+  font: bold 13px Arial;
+  letter-spacing: 3px;
+  color: #777;
+}
+h1 { font-size: clamp(38px, 7vw, 76px); margin: 20px 0; }
+h1 span { color: #b78325; }
+.subtitle { font: 20px Arial; color: #555; }
+.panel {
+  max-width: 1000px;
+  margin: 15px auto 55px;
+  padding: 35px;
+  border: 1px solid #d9ad60;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 15px 45px #8c6a3020;
+}
+.panel h2 { color: #a97721; font-size: 34px; margin: 0 0 8px; }
+.panel p { font: 16px Arial; color: #555; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin: 28px 0;
+}
+.project {
+  border: 2px solid #d7a34b;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fffaf2;
+  transition: .2s;
+}
+.project:hover, .project.selected {
+  outline: 3px solid #bd8b32;
+  transform: translateY(-3px);
+}
+.project img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.project h3 { font-size: 25px; margin: 12px 0 5px; }
+.project p { margin: 5px 0 16px; }
+.gold-button {
+  background: linear-gradient(120deg, #d9a63d, #a96e13);
+  color: white;
+  border: none;
+  border-radius: 35px;
+  padding: 17px 45px;
+  font: bold 19px Georgia;
+  cursor: pointer;
+}
+.gold-button:hover { filter: brightness(1.08); }
+.features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding: 25px;
+  color: #9b762e;
+  font: bold 14px Arial;
+  letter-spacing: 2px;
+}
+#notice {
+  display: none;
+  margin: 20px auto;
+  max-width: 600px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #faf2e4;
+  font-family: Arial;
+  line-height: 1.6;
+}
+@media(max-width:650px) {
+  nav { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .panel { margin: 15px; padding: 22px; }
+  .powered { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⛰ Mineral<span>AI</span></div>
+  <nav>
+    <a href="#">⌂ Home</a>
+    <a href="#about">⚖ About</a>
+    <a href="#results">▥ Results</a>
+    <a href="#learn">ⓘ Learn</a>
+  </nav>
+  <div class="powered">✦ AI Powered</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">PAKISTAN · MINERAL DEVELOPMENT INVESTIGATION</div>
+  <h1>Explore. <span>Investigate.</span> Defend.</h1>
+  <div class="subtitle">An AI-powered public hearing simulation.</div>
+</section>
+
+<main class="panel">
+  <h2>⚒ Start your investigation</h2>
+  <p>Choose a mineral development project to begin.</p>
+
+  <div class="cards">
+    <div class="project" onclick="choose('Copper',this)">
+      <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=900" alt="Industrial mining site">
+      <h3>🟠 Copper</h3>
+      <p>Reko Diq, Balochistan</p>
+    </div>
+
+    <div class="project" onclick="choose('Salt',this)">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Rocky mountain landscape">
+      <h3>◇ Salt</h3>
+      <p>Khewra, Punjab</p>
+    </div>
+  </div>
+
+  <button class="gold-button" onclick="begin()">
+    Begin Investigation →
+  </button>
+
+  <div id="notice"></div>
+</main>
+
+<div class="features">
+  <span>⚒ COPPER</span>
+  <span>◇ SALT</span>
+  <span>🍃 ENVIRONMENT</span>
+  <span>▥ ECONOMY</span>
+</div>
+
+<script>
+let selected = "";
+
+function choose(project, element) {
+  selected = project;
+  document.querySelectorAll(".project").forEach(card =>
+    card.classList.remove("selected")
+  );
+  element.classList.add("selected");
+}
+
+function begin() {
+  const notice = document.getElementById("notice");
+  notice.style.display = "block";
+
+  if (!selected) {
+    notice.textContent = "Please select Copper or Salt first.";
+    return;
+  }
+
+  notice.innerHTML = "<strong>" + selected +
+    " investigation selected!</strong><br>" +
+    "Your project selection is saved on this page. " +
+    "Next, we'll build the live AI hearing room and connect " +
+    "a suitable free AI model.";
+}
+</script>
+
+</body>
+</html>
