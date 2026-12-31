@@ -6,205 +6,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MineralAI | Hearing Room</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #fffdf9;
-  color: #252525;
-  font-family: Arial, sans-serif;
-}
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 6%;
-  background: white;
-  border-bottom: 1px solid #eadfc9;
-}
-.logo {
-  font: bold 30px Georgia;
-}
-.logo span { color: #b78325; }
-header a {
-  color: #9c701f;
-  text-decoration: none;
-}
-main {
-  max-width: 950px;
-  margin: 45px auto;
-  padding: 25px;
-}
-h1 {
-  font: bold 42px Georgia;
-  text-align: center;
-}
-.gold { color: #b78325; }
-.intro {
-  text-align: center;
-  color: #666;
-  line-height: 1.6;
-}
-.panel {
-  background: white;
-  border: 1px solid #e2c58d;
-  border-radius: 18px;
-  padding: 25px;
-  margin-top: 25px;
-  box-shadow: 0 10px 35px #8c6a3015;
-}
-label {
-  display: block;
-  font-weight: bold;
-  margin: 15px 0 8px;
-}
-select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d9bd87;
-  border-radius: 9px;
-  background: white;
-  font: 15px Arial;
-}
-button {
-  border: 0;
-  border-radius: 25px;
-  padding: 13px 23px;
-  background: linear-gradient(120deg,#d9a63d,#a96e13);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-button:disabled { opacity: .55; cursor: wait; }
-#start { width: 100%; margin-top: 20px; }
-#status {
-  background: #faf3e7;
-  padding: 13px;
-  border-radius: 9px;
-  margin-top: 17px;
-  color: #806020;
-  font-size: 14px;
-  line-height: 1.5;
-}
-#chat {
-  display: none;
-  margin-top: 25px;
-}
-#messages {
-  height: 370px;
-  overflow-y: auto;
-  padding: 15px;
-  background: #fffdf9;
-  border: 1px solid #eadfc9;
-  border-radius: 12px;
-}
-.message {
-  padding: 13px 16px;
-  margin: 12px 0;
-  border-radius: 13px;
-  max-width: 88%;
-  line-height: 1.5;
-  white-space: pre-wrap;
-}
-.ai {
-  background: #f7efdf;
-  border: 1px solid #ead6ad;
-}
-.user {
-  background: #eee9df;
-  margin-left: auto;
-}
-#role {
-  color: #a47725;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-#composer {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-#answer { flex: 1; resize: vertical; min-height: 55px; }
-footer {
-  text-align: center;
-  color: #999;
-  padding: 25px;
-  font-size: 12px;
-}
-@media(max-width:600px) {
-  main { margin: 15px auto; padding: 12px; }
-  h1 { font-size: 32px; }
-  #composer { flex-direction: column; }
-  header { padding: 16px; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#fffdf9;color:#252525;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6%;background:white;border-bottom:1px solid #eadfc9}
+.logo{font:bold 30px Georgia}
+.logo span{color:#b78325}
+header a{color:#9c701f;text-decoration:none}
+main{max-width:950px;margin:45px auto;padding:25px}
+h1{font:bold 42px Georgia;text-align:center}
+.gold{color:#b78325}
+.intro{text-align:center;color:#666;line-height:1.6}
+.panel{background:white;border:1px solid #e2c58d;border-radius:18px;padding:25px;margin-top:25px;box-shadow:0 10px 35px #8c6a3015}
+label{display:block;font-weight:bold;margin:15px 0 8px}
+select,textarea{width:100%;padding:13px;border:1px solid #d9bd87;border-radius:9px;background:white;font:15px Arial}
+button{border:0;border-radius:25px;padding:13px 23px;background:linear-gradient(120deg,#d9a63d,#a96e13);color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+#start{width:100%;margin-top:20px}
+#status{background:#faf3e7;padding:13px;border-radius:9px;margin-top:17px;color:#806020;font-size:14px;line-height:1.5}
+#chat{display:none;margin-top:25px}
+#role{color:#a47725;font-weight:bold;margin-bottom:10px}
+#messages{height:370px;overflow-y:auto;padding:15px;background:#fffdf9;border:1px solid #eadfc9;border-radius:12px}
+.message{padding:13px 16px;margin:12px 0;border-radius:13px;max-width:88%;line-height:1.5;white-space:pre-wrap}
+.ai{background:#f7efdf;border:1px solid #ead6ad}
+.user{background:#eee9df;margin-left:auto}
+#composer{display:flex;gap:10px;margin-top:12px}
+#answer{flex:1;resize:vertical;min-height:55px}
+footer{text-align:center;color:#999;padding:25px;font-size:12px}
+@media(max-width:600px){main{margin:15px auto;padding:12px}h1{font-size:32px}#composer{flex-direction:column}header{padding:16px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">⛰ Mineral<span>AI</span></div>
-  <a href="index.html">← Home</a>
+<div class="logo">⛰ Mineral<span>AI</span></div>
+<a href="index.html">← Home</a>
 </header>
 
 <main>
-  <h1>Your <span class="gold">Hearing Room</span></h1>
-  <p class="intro">
-    Defend your mineral development project.
-    Listen to different stakeholders and support
-    your arguments with geographical facts.
-  </p>
+<h1>Your <span class="gold">Hearing Room</span></h1>
+<p class="intro">Defend your mineral development project. Listen to different stakeholders and support your arguments with geographical facts.</p>
 
-  <section class="panel">
-    <h2 class="gold">Configure your investigation</h2>
+<section class="panel">
+<h2 class="gold">Configure your investigation</h2>
+<label for="project">Choose your project</label>
+<select id="project">
+<option value="Copper at Reko Diq, Balochistan">Copper — Reko Diq, Balochistan</option>
+<option value="Salt at Khewra, Punjab">Salt — Khewra, Punjab</option>
+</select>
+<div id="status">AI engine not loaded. Select your project and start.</div>
+<button id="start">Load AI & Start Hearing →</button>
+</section>
 
-    <label for="project">Choose your project</label>
-    <select id="project">
-      <option value="Copper at Reko Diq, Balochistan">
-        Copper — Reko Diq, Balochistan
-      </option>
-      <option value="Salt at Khewra, Punjab">
-        Salt — Khewra, Punjab
-      </option>
-    </select>
-
-    <div id="status">
-      AI engine not loaded. Select your project and start.
-    </div>
-
-    <button id="start">Load AI & Start Hearing →</button>
-  </section>
-
-  <section id="chat" class="panel">
-    <div id="role">Stakeholder Hearing</div>
-    <div id="messages"></div>
-
-    <div id="composer">
-      <textarea id="answer" placeholder="Write your response here..."></textarea>
-      <button id="send">Send</button>
-    </div>
-  </section>
+<section id="chat" class="panel">
+<div id="role">Stakeholder Hearing</div>
+<div id="messages"></div>
+<div id="composer">
+<textarea id="answer" placeholder="Write your response here..."></textarea>
+<button id="send">Send</button>
+</div>
+</section>
 </main>
 
-<footer>
-  MINERALAI · PAKISTAN MINERAL DEVELOPMENT INVESTIGATION
-</footer>
+<footer>MINERALAI · PAKISTAN MINERAL DEVELOPMENT INVESTIGATION</footer>
 
 <script type="module">
-import {
-  CreateMLCEngine
-} from "https://esm.run/@mlc-ai/web-llm";
+import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
 
 const MODEL_ID = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+const roles = [
+"Local Community Member",
+"Regional Economist",
+"Environmental Scientist"
+];
 
 let engine = null;
 let history = [];
 let turn = 0;
 let busy = false;
-
-const roles = [
-  "Local Community Member",
-  "Regional Economist",
-  "Environmental Scientist"
-];
+let finished = false;
 
 const statusBox = document.getElementById("status");
 const startButton = document.getElementById("start");
@@ -212,165 +90,158 @@ const sendButton = document.getElementById("send");
 const messages = document.getElementById("messages");
 const answerBox = document.getElementById("answer");
 const chat = document.getElementById("chat");
+const roleLabel = document.getElementById("role");
 
-function status(text) {
-  statusBox.textContent = text;
+function status(message) {
+statusBox.textContent = message;
 }
 
-function addMessage(text, type) {
-  const item = document.createElement("div");
-  item.className = "message " + type;
-  item.textContent = text;
-  messages.appendChild(item);
-  messages.scrollTop = messages.scrollHeight;
+function addMessage(message, type) {
+const item = document.createElement("div");
+item.className = "message " + type;
+item.textContent = message;
+messages.appendChild(item);
+messages.scrollTop = messages.scrollHeight;
+}
+
+function makeSystemPrompt(role, project) {
+return `You are MineralAI, an educational public hearing simulator for Grade 8 students.
+
+The student's chosen project is: ${project}.
+
+You are currently acting as: ${role}.
+
+Stakeholder perspectives:
+1. Local Community Member: ask about water scarcity, farmland and air quality.
+2. Regional Economist: ask about jobs, exports and economic growth.
+3. Environmental Scientist: ask about waste disposal, energy used in processing and habitat loss.
+
+RULES:
+- Stay in character as the current stakeholder.
+- Ask one clear, challenging question at a time.
+- The student must defend the mining project using at least one relevant geographical fact in each answer.
+- When the student answers, evaluate THAT EXACT ANSWER. Mention what was good and what evidence or geographical fact could improve it.
+- Do not ignore or replace the student's answer.
+- Do not invent statistics or facts. If unsure, say the fact needs checking.
+- Use simple Grade 8 language.
+- Be respectful and educational.
+- Keep your response concise.
+- Do not ask several questions at once.`;
+}
+
+async function getAIResponse(userText, role) {
+const project = document.getElementById("project").value;
+
+const result = await engine.chat.completions.create({
+messages: [
+{role:"system",content:makeSystemPrompt(role,project)},
+...history,
+{role:"user",content:userText}
+],
+temperature:0.6,
+max_tokens:250
+});
+
+return result.choices[0].message.content;
 }
 
 async function loadAI() {
-  if (engine) return;
+if (engine) return;
 
-  if (!navigator.gpu) {
-    throw new Error(
-      "WebGPU is not available in this browser or device. " +
-      "We need to check device compatibility before running the AI."
-    );
-  }
-
-  startButton.disabled = true;
-
-  engine = await CreateMLCEngine(MODEL_ID, {
-    initProgressCallback: (progress) => {
-      status("Downloading AI model: " +
-        progress.text);
-    }
-  });
-
-  status("AI loaded successfully!");
+if (!navigator.gpu) {
+throw new Error("WebGPU is unavailable in this browser or device.");
 }
 
-function systemPrompt(role, project) {
-  return `You are MineralAI, an educational public hearing
-simulation for Grade 8 students.
-
-The selected project is ${project}.
-
-You are currently playing this stakeholder:
-${role}.
-
-Your task:
-- Stay in character as this stakeholder.
-- Ask one clear, challenging question at a time.
-- The three stakeholder perspectives are:
-  1. Local Community Member: water availability,
-     farmland and air quality.
-  2. Regional Economist: jobs, exports and economic growth.
-  3. Environmental Scientist: waste disposal, energy
-     use in processing and habitat loss.
-- Ask the student to defend the mining project.
-- Encourage geographical facts and scientific evidence.
-- After each answer, briefly evaluate its reasoning.
-- Explain what evidence could improve the answer.
-- Never invent statistics, locations or geographical facts.
-- If unsure about a fact, say it needs verification.
-- Keep language understandable for Grade 8.
-- Ask only one question per response.
-- Be respectful and educational.
-- Do not reveal a final score until the hearing ends.`;
+startButton.disabled = true;
+engine = await CreateMLCEngine(MODEL_ID, {
+initProgressCallback: (progress) => {
+status("Downloading AI model: " + progress.text);
 }
-
-async function askAI(userText, role) {
-  if (busy) return;
-
-  busy = true;
-  sendButton.disabled = true;
-
-  try {
-    const project = document.getElementById("project").value;
-
-    const response = await engine.chat.completions.create({
-      messages: [
-        {
-          role: "system",
-          content: systemPrompt(role, project)
-        },
-        ...history,
-        {
-          role: "user",
-          content: userText
-        }
-      ],
-      temperature: 0.7,
-      max_tokens: 220
-    });
-
-    const reply = response.choices[0].message.content;
-
-    history.push({ role: "user", content: userText });
-    history.push({ role: "assistant", content: reply });
-
-    addMessage(role + ":\n" + reply, "ai");
-    status("AI is ready. Your turn!");
-  } catch (error) {
-    status("AI error: " + error.message);
-  } finally {
-    busy = false;
-    sendButton.disabled = false;
-  }
+});
 }
 
 startButton.addEventListener("click", async () => {
-  try {
-    status("Preparing your AI model. The first download may take time...");
-    await loadAI();
+try {
+status("Preparing your AI model. The first download may take time...");
+await loadAI();
 
-    chat.style.display = "block";
-    startButton.textContent = "AI Hearing Started";
-    startButton.disabled = true;
+chat.style.display = "block";
+startButton.textContent = "AI Hearing Started";
+startButton.disabled = true;
+messages.innerHTML = "";
+history = [];
+turn = 0;
+finished = false;
 
-    turn = 0;
-    history = [];
-    messages.innerHTML = "";
+const firstRole = roles[0];
+roleLabel.textContent = "Current stakeholder: " + firstRole;
 
-    const role = roles[turn % roles.length];
-    document.getElementById("role").textContent =
-      "Current stakeholder: " + role;
+const opening = "Introduce yourself briefly as the Local Community Member. Ask me one challenging question about the effects of this project on local people. Do not give me the answer.";
+const reply = await getAIResponse(opening, firstRole);
 
-    await askAI(
-      "Start the public hearing. Introduce yourself and ask me your first challenge question.",
-      role
-    );
-  } catch (error) {
-    status(error.message);
-    startButton.disabled = false;
-  }
+history.push({role:"user",content:opening});
+history.push({role:"assistant",content:reply});
+addMessage(firstRole + ":\n" + reply,"ai");
+status("AI is ready. Your turn!");
+} catch(error) {
+status("AI error: " + error.message);
+startButton.disabled = false;
+}
 });
 
 sendButton.addEventListener("click", async () => {
-  const text = answerBox.value.trim();
+const studentAnswer = answerBox.value.trim();
+if (!studentAnswer || !engine || busy || finished) return;
 
-  if (!text || !engine || busy) return;
+busy = true;
+sendButton.disabled = true;
+addMessage(studentAnswer,"user");
+answerBox.value = "";
 
-  addMessage(text, "user");
-  answerBox.value = "";
+try {
+const currentRole = roles[turn];
 
-  turn++;
-  const role = roles[turn % roles.length];
-
-  document.getElementById("role").textContent =
-    "Current stakeholder: " + role;
-
-  await askAI(
-    "The student has responded. Evaluate their answer briefly, then ask your next single challenge question.",
-    role
-  );
+history.push({role:"user",content:
+"The student's answer to your question is: " + studentAnswer +
+". Evaluate this exact answer. Explain one strength and one improvement. Then, if this is not the last stakeholder, briefly introduce the next stakeholder and ask their one challenge question."
 });
 
-answerBox.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendButton.click();
-  }
+const reply = await getAIResponse(
+"The student has submitted this answer: " + studentAnswer +
+". Evaluate the actual answer, then continue the hearing.",
+currentRole
+);
+
+history.push({role:"assistant",content:reply});
+addMessage("MineralAI:\n"+reply,"ai");
+
+turn++;
+
+if(turn < roles.length) {
+roleLabel.textContent = "Next stakeholder: " + roles[turn];
+status("Challenge " + turn + " of 3 completed. Continue with your next response.");
+} else {
+finished = true;
+roleLabel.textContent = "Hearing completed";
+status("All three stakeholder challenges are complete!");
+addMessage("Your hearing is complete. Review the feedback above and check that your geographical facts are accurate.","ai");
+answerBox.disabled = true;
+sendButton.disabled = true;
+}
+} catch(error) {
+status("AI error: " + error.message);
+} finally {
+busy = false;
+if(!finished) sendButton.disabled = false;
+}
+});
+
+answerBox.addEventListener("keydown",(event)=>{
+if(event.key==="Enter" && !event.shiftKey){
+event.preventDefault();
+sendButton.click();
+}
 });
 </script>
-
 </body>
 </html>
